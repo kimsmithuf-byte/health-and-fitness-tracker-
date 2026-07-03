@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Tracker</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  font-family:Georgia,serif;
+  background:url("monthly-goals-background.png") center center/cover no-repeat fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  color:#7b3f4e;
+}
+
+.card{
+  width:100%;
+  max-width:900px;
+  background:rgba(255,239,244,.86);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:30px;
+  padding:28px;
+  box-shadow:0 12px 35px rgba(135,75,92,.22);
+  backdrop-filter:blur(10px);
+}
+
+h1{
+  text-align:center;
+  font-size:48px;
+  font-weight:400;
+  color:#8b4b60;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#c77791;
+  font-size:17px;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.4fr .9fr;
+  gap:20px;
+}
+
+.section{
+  background:rgba(255,255,255,.35);
+  border:1px solid rgba(199,119,145,.28);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+.section h2{
+  font-size:20px;
+  color:#8b4b60;
+  margin-bottom:14px;
+}
+
+.meal{
+  border:1px solid rgba(199,119,145,.25);
+  border-radius:16px;
+  padding:13px;
+  margin-bottom:12px;
+  background:rgba(255,250,252,.55);
+}
+
+.meal-title{
+  font-weight:bold;
+  color:#8b4b60;
+  margin-bottom:8px;
+  letter-spacing:1px;
+}
+
+input, textarea{
+  width:100%;
+  border:1px solid rgba(199,119,145,.35);
+  border-radius:12px;
+  padding:9px;
+  font-family:Georgia,serif;
+  color:#7b3f4e;
+  background:rgba(255,255,255,.75);
+  margin-bottom:8px;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.check{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0;
+  font-size:15px;
+}
+
+.check input{
+  width:auto;
+  accent-color:#d887a1;
+}
+
+.total{
+  text-align:center;
+  font-size:38px;
+  color:#8b4b60;
+  margin:10px 0;
+}
+
+.progress-wrap{
+  width:100%;
+  height:20px;
+  background:rgba(255,255,255,.7);
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(199,119,145,.3);
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:#f6a9c2;
+  transition:.3s;
+}
+
+.small{
+  text-align:center;
+  font-size:14px;
+  color:#b45f77;
+  margin-top:8px;
+}
+
+.water{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:6px;
+}
+
+.water button{
+  border:1px solid #d887a1;
+  background:white;
+  border-radius:10px;
+  padding:9px 0;
+  cursor:pointer;
+}
+
+.water button.done{
+  background:#f6a9c2;
+}
+
+.footer{
+  text-align:center;
+  margin-top:16px;
+  color:#bd6f8a;
+  font-style:italic;
+  font-size:17px;
+}
+
+@media(max-width:750px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:36px}
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Food Tracker ♡</h1>
+  <div class="subtitle">FUEL YOUR BODY. LOVE YOUR JOURNEY.</div>
+
+  <div class="grid">
+    <div>
+      <div class="section">
+        <h2>🍽️ Today’s Meals</h2>
+
+        <div class="meal">
+          <div class="meal-title">🌅 Breakfast</div>
+          <textarea placeholder="What did I eat?"></textarea>
+          <div class="row">
+            <input type="number" class="cal" placeholder="Calories">
+            <input type="number" class="protein" placeholder="Protein g">
+          </div>
+        </div>
+
+        <div class="meal">
+          <div class="meal-title">☀️ Lunch</div>
+          <textarea placeholder="What did I eat?"></textarea>
+          <div class="row">
+            <input type="number" class="cal" placeholder="Calories">
+            <input type="number" class="protein" placeholder="Protein g">
+          </div>
+        </div>
+
+        <div class="meal">
+          <div class="meal-title">🌙 Dinner</div>
+          <textarea placeholder="What did I eat?"></textarea>
+          <div class="row">
+            <input type="number" class="cal" placeholder="Calories">
+            <input type="number" class="protein" placeholder="Protein g">
+          </div>
+        </div>
+
+        <div class="meal">
+          <div class="meal-title">🍿 Snacks</div>
+          <textarea placeholder="What did I snack on?"></textarea>
+          <div class="row">
+            <input type="number" class="cal" placeholder="Calories">
+            <input type="number" class="protein" placeholder="Protein g">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section">
+        <h2>🔥 Calories</h2>
+        <div class="total"><span id="calTotal">0</span> / 1800</div>
+        <div class="progress-wrap"><div class="progress" id="calBar"></div></div>
+        <div class="small" id="calLeft">1800 calories left</div>
+      </div>
+
+      <div class="section">
+        <h2>💪 Protein</h2>
+        <div class="total"><span id="proteinTotal">0</span>g</div>
+        <div class="small">Goal: 100g</div>
+      </div>
+
+      <div class="section">
+        <h2>💧 Water</h2>
+        <div class="water">
+          <button></button><button></button><button></button><button></button>
+          <button></button><button></button><button></button><button></button>
+        </div>
+        <div class="small">Goal: 8 glasses</div>
+      </div>
+
+      <div class="section">
+        <h2>🌿 Healthy Choices</h2>
+        <label class="check">No fast food <input type="checkbox"></label>
+        <label class="check">Protein first <input type="checkbox"></label>
+        <label class="check">Fruits or veggies <input type="checkbox"></label>
+        <label class="check">Took vitamins <input type="checkbox"></label>
+        <label class="check">Ate slowly <input type="checkbox"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🏆 Today’s Win</h2>
+    <textarea placeholder="What made me proud today?"></textarea>
+  </div>
+
+  <div class="footer">Small choices every day lead to big results ♡</div>
+</div>
+
+<script>
+function updateTotals(){
+  let calories=0;
+  let protein=0;
+
+  document.querySelectorAll(".cal").forEach(input=>{
+    calories += Number(input.value) || 0;
+  });
+
+  document.querySelectorAll(".protein").forEach(input=>{
+    protein += Number(input.value) || 0;
+  });
+
+  document.getElementById("calTotal").textContent = calories;
+  document.getElementById("proteinTotal").textContent = protein;
+
+  let percent = Math.min((calories / 1800) * 100, 100);
+  document.getElementById("calBar").style.width = percent + "%";
+
+  let left = 1800 - calories;
+  document.getElementById("calLeft").textContent =
+    left >= 0 ? left + " calories left" : Math.abs(left) + " calories over";
+}
+
+document.querySelectorAll(".cal, .protein").forEach(input=>{
+  input.addEventListener("input", updateTotals);
+});
+
+document.querySelectorAll(".water button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    btn.classList.toggle("done");
+    btn.textContent = btn.classList.contains("done") ? "💧" : "";
+  });
+});
+</script>
+</body>
+</html>
